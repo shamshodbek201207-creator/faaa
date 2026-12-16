@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Uchqun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c1a2e;
+      --ink: #efe6cf;
+      --glow: #ffb84d;
+      --muted: #8fa3bf;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    canvas { position: fixed; inset: 0; display: block; touch-action: none; }
+
+    .hud {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 0;
+      pointer-events: none;
+    }
+    .hud .score { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+    .hud .combo { color: var(--glow); font-weight: 700; min-height: 1.4em; margin-top: 4px; }
+    .hud .best { text-align: right; color: var(--muted); font-weight: 700; }
+
+    .overlay {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 24px; text-align: center;
+      background: radial-gradient(ellipse at center, rgba(8, 14, 28, .35), rgba(8, 14, 28, .8));
+    }
+    .overlay.hidden { display: none; }
+    .overlay h1 {
+      margin: 0; font-size: clamp(3rem, 12vw, 5.5rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+    }
+    .overlay p { margin: 0; max-width: 34ch; color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
+    .overlay button {
+      margin-top: 8px; padding: .9rem 2.4rem;
+      border: 0; border-radius: 999px;
+      background: var(--glow); color: #1a1204;
+      font: inherit; font-weight: 800; font-size: 1.1rem; cursor: pointer;
+    }
+    .overlay button:hover { filter: brightness(1.08); }
+    .overlay button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div class="hud">
+    <div>
+      <div class="score" id="score">0</div>
+      <div class="combo" id="combo"></div>
+    </div>
+    <div class="best">Rekord: <span id="best">0</span></div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <h1 id="title">Uchqun</h1>
+    <p id="text">Qorong'ida yorug' nuqtalarni yig', soyalardan qoch. Sichqoncha yoki barmoq bilan boshqar, yoki WASD / strelkalardan foydalan.</p>
+    <button id="start" type="button">Boshlash</button>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
